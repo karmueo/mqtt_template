@@ -1,98 +1,155 @@
-<div align="center" id="top"> 
-  <img src="./.github/app.gif" alt="Vscode_cpp_template" />
-
-  &#xa0;
-
-  <!-- <a href="https://vscode_cpp_template.netlify.app">Demo</a> -->
-</div>
-
-<h1 align="center">Vscode_cpp_template</h1>
+<h1 align="center">MQTT JSON 客户端</h1>
 
 <p align="center">
-  <img alt="Github top language" src="https://img.shields.io/github/languages/top/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8">
-
-  <img alt="Github language count" src="https://img.shields.io/github/languages/count/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8">
-
-  <img alt="Repository size" src="https://img.shields.io/github/repo-size/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8">
-
-  <img alt="License" src="https://img.shields.io/github/license/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8">
-
-  <!-- <img alt="Github issues" src="https://img.shields.io/github/issues/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8" /> -->
-
-  <!-- <img alt="Github forks" src="https://img.shields.io/github/forks/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8" /> -->
-
-  <!-- <img alt="Github stars" src="https://img.shields.io/github/stars/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template?color=56BEB8" /> -->
+  <img alt="Github top language" src="https://img.shields.io/github/languages/top/karmueo/mqtt_template?color=56BEB8">
+  <img alt="Github language count" src="https://img.shields.io/github/languages/count/karmueo/mqtt_template?color=56BEB8">
+  <img alt="Repository size" src="https://img.shields.io/github/repo-size/karmueo/mqtt_template?color=56BEB8">
+  <img alt="License" src="https://img.shields.io/github/license/karmueo/mqtt_template?color=56BEB8">
 </p>
 
-<!-- Status -->
+## :dart: 项目简介 ##
 
-<!-- <h4 align="center"> 
-	🚧  Vscode_cpp_template 🚀 Under construction...  🚧
-</h4> 
+一个 C++ MQTT 客户端，用于向 Mosquitto 代理发送 JSON 消息。该项目演示了如何将 MQTT 通信与 JSON 数据序列化集成，并提供交互式命令行界面来发送不同类型的命令。
 
-<hr> -->
+## :sparkles: 功能特性 ##
 
-<p align="center">
-  <a href="#dart-about">About</a> &#xa0; | &#xa0; 
-  <a href="#sparkles-features">Features</a> &#xa0; | &#xa0;
-  <a href="#rocket-technologies">Technologies</a> &#xa0; | &#xa0;
-  <a href="#white_check_mark-requirements">Requirements</a> &#xa0; | &#xa0;
-  <a href="#checkered_flag-starting">Starting</a> &#xa0; | &#xa0;
-  <a href="#memo-license">License</a> &#xa0; | &#xa0;
-  <a href="https://github.com/{{YOUR_GITHUB_USERNAME}}" target="_blank">Author</a>
-</p>
+:heavy_check_mark: 使用 libmosquitto 实现的 MQTT 客户端;\\\n:heavy_check_mark: 使用 nlohmann/json 进行 JSON 消息序列化;\\\n:heavy_check_mark: 交互式命令行界面;\\\n:heavy_check_mark: 支持多种命令类型;\\\n:heavy_check_mark: 跨平台 CMake 构建系统;\\\n:heavy_check_mark: 错误处理和连接管理;
 
-<br>
+## :rocket: 技术栈 ##
 
-## :dart: About ##
+项目使用了以下技术:
 
-Describe your project
+- [Mosquitto](https://mosquitto.org/)
+- [nlohmann/json](https://github.com/nlohmann/json)
 
-## :sparkles: Features ##
+## :white_check_mark: 环境要求 ##
 
-:heavy_check_mark: Feature 1;\
-:heavy_check_mark: Feature 2;\
-:heavy_check_mark: Feature 3;
+开始之前 :checkered_flag:，需要安装以下依赖:
 
-## :rocket: Technologies ##
-
-The following tools were used in this project:
-
-- [Expo](https://expo.io/)
-- [Node.js](https://nodejs.org/en/)
-- [React](https://pt-br.reactjs.org/)
-- [React Native](https://reactnative.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-
-## :white_check_mark: Requirements ##
-
-Before starting :checkered_flag:, you need to have [Git](https://git-scm.com) and [Node](https://nodejs.org/en/) installed.
-
-## :checkered_flag: Starting ##
-
+### Ubuntu/Debian
 ```bash
-# Clone this project
-$ git clone https://github.com/{{YOUR_GITHUB_USERNAME}}/vscode_cpp_template
-
-# Access
-$ cd vscode_cpp_template
-
-# Install dependencies
-$ yarn
-
-# Run the project
-$ yarn start
-
-# The server will initialize in the <http://localhost:3000>
+sudo apt-get update
+sudo apt-get install -y libmosquitto-dev mosquitto-clients nlohmann-json3-dev cmake g++ ninja-build
 ```
 
-## :memo: License ##
+### CentOS/RHEL
+```bash
+sudo yum install -y mosquitto-devel cmake gcc-c++
+# 对于 nlohmann/json，可能需要通过 vcpkg 安装或作为子模块包含
+```
 
-This project is under license from MIT. For more details, see the [LICENSE](LICENSE.md) file.
+### macOS (Homebrew)
+```bash
+brew install mosquitto cmake nlohmann-json
+```
 
+## :checkered_flag: 快速开始 ##
 
-Made with :heart: by <a href="https://github.com/{{YOUR_GITHUB_USERNAME}}" target="_blank">{{YOUR_NAME}}</a>
+```bash
+# 克隆项目
+$ git clone https://github.com/karmueo/mqtt_template
+$ cd mqtt_template
+
+# 创建构建目录
+$ mkdir build
+$ cd build
+
+# 配置和构建
+$ cmake ..
+$ ninja
+
+# 运行 MQTT JSON 客户端
+$ ./mqtt_json_client
+```
+
+## :keyboard: 交互式命令 ##
+
+程序提供交互式命令行界面:
+
+```
+MQTT JSON 客户端已启动。输入 'h' 获取帮助。
+
+输入命令 (s/e/h/q):
+```
+
+### 可用命令:
+
+- **s** - 发送开始录音命令
+- **e** - 发送停止录音命令
+- **h** - 显示帮助信息
+- **q** - 退出程序
+
+### JSON 消息示例:
+
+**开始录音命令:**
+```json
+{
+  "command": "start-recording",
+  "start": "2020-09-25T9:00:00.000+08:00",
+  "end": "2020-09-25T10:00:00.000+08:00",
+  "sensor": {
+    "id": "0"
+  }
+}
+```
+
+**停止录音命令:**
+```json
+{
+  "command": "stop-recording",
+  "start": "2020-09-25T9:00:00.000+08:00",
+  "end": "2020-09-25T10:00:00.000+08:00",
+  "sensor": {
+    "id": "0"
+  }
+}
+```
+
+### 使用 Mosquitto Broker 测试
+
+1. **启动 Mosquitto broker**:
+```bash
+# 在后台启动 mosquitto
+mosquitto -d
+
+# 或使用详细日志
+mosquitto -v
+```
+
+2. **订阅命令主题**:
+```bash
+mosquitto_sub -t "command" -v
+```
+
+3. **运行客户端**:
+```bash
+./mqtt_json_client
+```
+
+4. **输入命令** (s 开始, e 停止) 并查看订阅者接收到的 JSON 消息。
+
+## :memo: 配置说明 ##
+
+您可以在 `src/main.cpp` 中修改以下参数:
+
+- `host`: MQTT broker 地址 (默认: localhost)
+- `port`: MQTT broker 端口 (默认: 1883)
+- `topic`: MQTT 发布主题 (默认: command)
+- 开始/停止命令的 JSON 数据结构
+
+## :wrench: 使用不同的 JSON 库 ##
+
+如果您更喜欢使用 RapidJSON 而不是 nlohmann/json:
+
+1. 安装 RapidJSON:
+```bash
+sudo apt-get install -y rapidjson-dev
+```
+
+2. 修改 CMakeLists.txt 以包含 RapidJSON 头文件
+
+由 <a href="https://github.com/karmueo" target="_blank">karmueo</a> 用 :heart: 制作
 
 &#xa0;
 
-<a href="#top">Back to top</a>
+<a href="#top">返回顶部</a>

@@ -1,14 +1,21 @@
 cmake_minimum_required(VERSION 3.10)
 
 # Set the project name
-project(main)
+project(mqtt_json_client)
 
 # Specify the C++ standard
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
+# Find Mosquitto library
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(MOSQUITTO REQUIRED libmosquitto)
+
 # Add the executable
 add_executable(${PROJECT_NAME} src/main.cpp)
 
 # Include directories
-target_include_directories(${PROJECT_NAME} PRIVATE include)
+target_include_directories(${PROJECT_NAME} PRIVATE include ${MOSQUITTO_INCLUDE_DIRS})
+
+# Link libraries
+target_link_libraries(${PROJECT_NAME} ${MOSQUITTO_LIBRARIES})
